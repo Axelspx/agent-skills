@@ -1,12 +1,20 @@
 ---
 name: park
-description: Park this session so it shows as "Waiting <title>" under the new-chat box in the Claude desktop app, as a reminder to come back. Optional argument is the label to show.
+description: (Claude desktop app only) Park this session so it shows as "Waiting <title>" under the new-chat box in the Claude desktop app, as a reminder to come back. Optional argument is the label to show.
 disable-model-invocation: true
 ---
 
 # Park
 
 Make this session show as **Waiting** on the desktop app's new-chat screen by leaving one question open for the user. The app marks a session "Waiting" (state `needs_input`) while a question waits for an answer, and lists it under the composer with the session's title.
+
+## Check first
+
+This skill needs two Claude desktop app tools: `AskUserQuestion` and `mcp__ccd_session_mgmt__set_session_title` (it may be deferred: look for it with ToolSearch). If either is missing — for example in Codex or a terminal CLI — reply with exactly this and stop:
+
+> `/park` only works in the Claude desktop app (Code tab). Nothing was changed.
+
+Do not attempt the steps below with substitute tools.
 
 ## Steps
 
