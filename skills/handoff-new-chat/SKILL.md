@@ -12,3 +12,5 @@ Do not fork the current chat and do not create or save a handoff file unless exp
 Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
 
 If the user passed arguments, treat them as the intended name or focus of the new chat and tailor the handoff accordingly.
+
+Never nest a new chat under this one unless asked. In Claude Code, call `detach_session` on it right after starting it.
